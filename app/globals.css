@@ -1,0 +1,448 @@
+:root {
+  --page: #f7f2ea;
+  --ink: #252422;
+  --muted: #746e67;
+  --line: rgba(37, 36, 34, 0.14);
+  --panel: rgba(255, 255, 255, 0.74);
+  --panel-strong: #fffdf9;
+  --accent: #d8473f;
+  --accent-dark: #a9322c;
+  --break: #247a82;
+  --long-break: #4b6584;
+  --gold: #d69d2f;
+  --shadow: 0 24px 70px rgba(47, 39, 32, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--page);
+  color: var(--ink);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.shell {
+  min-height: 100vh;
+  padding: 24px;
+  background:
+    linear-gradient(120deg, rgba(216, 71, 63, 0.13), transparent 42%),
+    linear-gradient(315deg, rgba(36, 122, 130, 0.12), transparent 44%),
+    var(--page);
+}
+
+.shell.shortBreak {
+  --accent: var(--break);
+  --accent-dark: #155f65;
+}
+
+.shell.longBreak {
+  --accent: var(--long-break);
+  --accent-dark: #35475e;
+}
+
+.topbar {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto 36px;
+  max-width: 1120px;
+}
+
+.brand {
+  align-items: center;
+  color: var(--ink);
+  display: inline-flex;
+  font-weight: 800;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.brandMark {
+  background:
+    radial-gradient(circle at 52% 62%, #ff7f6c 0 38%, transparent 39%),
+    radial-gradient(circle at 34% 54%, #ec5148 0 43%, transparent 44%),
+    linear-gradient(135deg, #46935a 0 48%, transparent 49%);
+  border-radius: 50%;
+  box-shadow: inset -7px -9px 0 rgba(120, 26, 21, 0.16);
+  display: inline-block;
+  height: 34px;
+  width: 34px;
+}
+
+.navActions {
+  display: flex;
+  gap: 10px;
+}
+
+.ghostButton,
+.iconButton,
+.primaryButton {
+  align-items: center;
+  border: 0;
+  border-radius: 8px;
+  display: inline-flex;
+  justify-content: center;
+}
+
+.ghostButton {
+  background: rgba(255, 255, 255, 0.58);
+  color: var(--ink);
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+}
+
+.workspace {
+  align-items: start;
+  display: grid;
+  gap: 28px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.72fr);
+  margin: 0 auto;
+  max-width: 1120px;
+}
+
+.timerPanel,
+.sidePanel > section {
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  box-shadow: var(--shadow);
+}
+
+.timerPanel {
+  align-items: center;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  min-height: 640px;
+  padding: 26px;
+}
+
+.modeTabs {
+  background: rgba(255, 255, 255, 0.52);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  display: grid;
+  gap: 4px;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 520px;
+  padding: 5px;
+  width: 100%;
+}
+
+.modeTabs button {
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  color: var(--muted);
+  font-weight: 800;
+  min-height: 44px;
+}
+
+.modeTabs button.active {
+  background: var(--accent);
+  color: white;
+}
+
+.timerFace {
+  display: grid;
+  margin: auto 0;
+  place-items: center;
+  position: relative;
+  width: min(100%, 410px);
+}
+
+.progressRing {
+  aspect-ratio: 1;
+  filter: drop-shadow(0 20px 32px rgba(80, 51, 35, 0.16));
+  transform: rotate(-90deg);
+  width: 100%;
+}
+
+.track,
+.progress {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 18;
+}
+
+.track {
+  stroke: rgba(37, 36, 34, 0.09);
+}
+
+.progress {
+  stroke: var(--accent);
+  transition: stroke-dashoffset 0.4s ease, stroke 0.25s ease;
+}
+
+.timeStack {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 78%;
+  position: absolute;
+  text-align: center;
+}
+
+.timerLabel {
+  align-items: center;
+  color: var(--accent-dark);
+  display: inline-flex;
+  font-size: 0.95rem;
+  font-weight: 800;
+  gap: 8px;
+}
+
+.timeStack strong {
+  font-size: 5.9rem;
+  line-height: 0.95;
+}
+
+.timeStack span:last-child {
+  color: var(--muted);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.timerControls {
+  display: flex;
+  gap: 12px;
+}
+
+.primaryButton {
+  background: var(--accent);
+  color: white;
+  font-size: 1.15rem;
+  font-weight: 900;
+  gap: 10px;
+  min-height: 58px;
+  min-width: 164px;
+  padding: 0 28px;
+}
+
+.iconButton {
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  height: 48px;
+  width: 48px;
+}
+
+.timerControls .iconButton {
+  height: 58px;
+  width: 58px;
+}
+
+.sidePanel {
+  display: grid;
+  gap: 18px;
+}
+
+.sidePanel > section {
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.sectionHeader {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.sectionHeader p {
+  color: var(--accent-dark);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0;
+  margin: 0 0 4px;
+  text-transform: uppercase;
+}
+
+.sectionHeader h1,
+.sectionHeader h2 {
+  font-size: 1.65rem;
+  line-height: 1.15;
+  margin: 0;
+}
+
+.sectionHeader h2 {
+  font-size: 1.25rem;
+}
+
+.sectionHeader > span {
+  background: rgba(216, 157, 47, 0.17);
+  border: 1px solid rgba(165, 111, 13, 0.2);
+  border-radius: 999px;
+  color: #7d5312;
+  font-weight: 900;
+  padding: 8px 12px;
+}
+
+.taskForm {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) 96px 48px;
+  margin-bottom: 16px;
+}
+
+.taskForm input {
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  min-height: 48px;
+  min-width: 0;
+  padding: 0 12px;
+  width: 100%;
+}
+
+.taskForm label {
+  display: grid;
+  gap: 4px;
+}
+
+.taskForm label span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.tasks {
+  display: grid;
+  gap: 10px;
+}
+
+.taskCard {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 34px minmax(0, 1fr) 36px;
+  min-height: 76px;
+  padding: 12px;
+}
+
+.taskCard.selected {
+  background: var(--panel-strong);
+  border-color: rgba(216, 71, 63, 0.38);
+}
+
+.taskCard h2 {
+  font-size: 1rem;
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+
+.taskCard p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.checkButton,
+.deleteButton {
+  align-items: center;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--accent-dark);
+  display: inline-flex;
+  height: 34px;
+  justify-content: center;
+  width: 34px;
+}
+
+.deleteButton {
+  color: var(--muted);
+}
+
+.sliderRow {
+  align-items: center;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 108px minmax(0, 1fr) 48px;
+  margin-top: 14px;
+}
+
+.sliderRow span,
+.sliderRow strong {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.sliderRow input {
+  accent-color: var(--accent);
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .shell {
+    padding: 18px;
+  }
+
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .timerPanel {
+    min-height: 560px;
+  }
+}
+
+@media (max-width: 560px) {
+  .topbar {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .navActions {
+    flex-direction: column;
+  }
+
+  .ghostButton span {
+    display: none;
+  }
+
+  .modeTabs {
+    grid-template-columns: 1fr;
+  }
+
+  .timeStack strong {
+    font-size: 4rem;
+  }
+
+  .timerPanel,
+  .sidePanel > section {
+    padding: 14px;
+  }
+
+  .taskForm,
+  .sliderRow {
+    grid-template-columns: 1fr;
+  }
+
+  .taskForm .iconButton {
+    width: 100%;
+  }
+}
